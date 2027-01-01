@@ -1,0 +1,8 @@
+# Project documents and results stay on the work laptop. Never push them.
+projects/*/inputs/*
+!projects/*/inputs/PUT-FILES-HERE.txt
+projects/*/program-plan.md
+projects/*/check-report.md
+*.xlsx
+*.docx
+*.pdf
