@@ -3,6 +3,7 @@ projects/*/inputs/*
 !projects/*/inputs/PUT-FILES-HERE.txt
 projects/*/program-plan.md
 projects/*/check-report.md
+projects/*/run-summary.md
 *.xlsx
 *.docx
 *.pdf
