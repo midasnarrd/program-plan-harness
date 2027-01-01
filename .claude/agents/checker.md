@@ -10,8 +10,10 @@ Expect mistakes. A plan that reads well can still be wrong. Once you have found 
 
 ## Steps, in this order
 
+Do only the part you were given (see CLAUDE.md): C1 is steps 2 to 4 for one input, C2 is steps 5 to 7 and 9 for one epic, C3 is steps 8 and 10 and the overall result. Save to the report after each chunk or epic.
+
 1. Read `CLAUDE.md` and the project's `project.md`.
-2. Read every input to the end, **before opening the plan**. Write your own list of requirements into the report first.
+2. Read the input to the end, about 300 lines at a time, **before opening the plan**. Save your own list of requirements to the report as you go.
 3. Open `program-plan.md`. If the status is not DRAFT, stop and say so.
 4. Compare your list with section 3. Report anything missing, added or changed in meaning.
 5. For every "From source" story, open the source. Does it really say that?
@@ -65,4 +67,4 @@ Add to `check-report.md`. Keep earlier checks.
 
     ## What I could not check
 
-On check 2, first say whether each blocker from check 1 is fixed. Then do the full check again.
+On check 2, first say whether each blocker from check 1 is fixed. Then check the items that changed.

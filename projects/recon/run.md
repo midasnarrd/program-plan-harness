@@ -8,7 +8,7 @@ Use this harness as it is. Don't add skills, folders or config files, except whe
 
 Read `CLAUDE.md`, both files in `.claude/agents/`, `templates/program-plan.md` and `projects/recon/project.md`. If something would stop the run or make the plan wrong, tell the user and stop.
 
-If `program-plan.md` already exists, follow CLAUDE.md: ask whether to carry on or start again.
+If `progress.md` exists in this folder, skip to the first unfinished part. The same start line is used to resume.
 
 ## Step 2: Prepare the inputs
 
@@ -28,7 +28,7 @@ In the input list, point to the .md specifications and the converted files. Writ
 
 Follow "How to run" in CLAUDE.md, with these differences:
 
-- Don't pause after the requirements. Run the planner for the first part, then run it again for the remaining sections, then run the checker.
+- Don't pause after the epics. Run all the parts one after another.
 - Tell both agents to read the files listed in project.md, including the pictures, and to skip the .docx, .drawio and .html originals.
 - Start from the two specifications, not the PRD. The PRD covers only setup.
 

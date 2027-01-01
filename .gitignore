@@ -4,6 +4,7 @@ projects/*/inputs/*
 projects/*/program-plan.md
 projects/*/check-report.md
 projects/*/run-summary.md
+projects/*/progress.md
 *.xlsx
 *.docx
 *.pdf

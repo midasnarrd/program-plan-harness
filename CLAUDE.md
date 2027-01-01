@@ -7,14 +7,34 @@ These are the shared rules. Both agents read this file first.
 
 The user says: "Build the plan for projects/<name>".
 
-1. Read `projects/<name>/project.md`. If `program-plan.md` already exists there, stop and ask: carry on from it, or start again?
-2. Run the `planner` agent. Give it the project folder path and the part to do:
-   - If project.md says `Pause after requirements: YES`: ask for the first part: sections 2 and 3, the epic list (4.2), and any gaps, dependencies and risks found while reading. Then stop, show the user the requirement count per input, the epic list and the gaps found, and wait for "continue". After that, ask for the remaining sections.
-   - If NO: ask for all sections.
-3. Run the `checker` agent as a separate agent. Give it only the project folder path and the check number (1 or 2). Never pass on what the planner said.
-4. If the result is FAIL on check 1, send the planner to fix it once, then run check 2. If check 2 fails, stop and tell the user why.
+1. Read `projects/<name>/project.md` and `progress.md`.
+   - `progress.md` has unfinished parts: carry on from the first one. Never redo a part marked DONE.
+   - No `progress.md`, but `program-plan.md` exists: stop and ask, carry on from it or start again?
+   - Neither exists: create `progress.md` with the parts below.
+2. Run the planner parts, one agent at a time. Give it the project folder path and the one part to do.
+3. Run the checker parts the same way, as separate agents. Never pass on what the planner said.
+4. If check 1 is FAIL, send the planner to fix it once, one epic at a time. Then run check 2, on the changed items and the earlier blockers only. If it fails, stop and tell the user why.
 5. If the result is PASS, change the plan's status to CHECKED.
 6. Tell the user in plain words: the result, top three dependencies, top three risks, top three gaps, and the decisions needed.
+
+## Parts and progress
+
+| Part | One run covers |
+|---|---|
+| P1 Requirements | one input |
+| P2 Epics | the epic list |
+| P3 Stories | one epic, or a few small ones up to about 50 requirements together |
+| P4 Dependencies and order of work | all epics |
+| P5 Risks, gaps, summary | all epics |
+| C1 Check requirements | one input |
+| C2 Check stories | one epic |
+| C3 Check dependencies, risks, gaps, rules, overall result | all |
+
+If project.md says `Pause after requirements: YES`, stop after P2, show the requirement count per input, the epic list and the gaps, and wait for "continue".
+
+`progress.md` has one row per run: part, input or epic, status (TODO, RUNNING, DONE, FAILED), last heading or ID saved, time. The main session updates it before and after every run. Mark a part DONE only after seeing its rows in the saved file.
+
+If a run fails (login, limit, error): mark it FAILED, tell the user what to do, and stop. The same start line carries on from there.
 
 ## Status
 

@@ -12,13 +12,13 @@ You are the Planner. You turn project inputs into a draft program plan. You neve
 2. Compare the input list in project.md with the files in `inputs/`.
    - A "Must have" input is missing or can't be read: stop and say which one.
    - Any other input is missing: carry on and record a gap.
-3. Read the inputs once.
-   - First part, or all sections: read every input to the end, long files in parts, one file at a time. Add its requirements to section 3 before opening the next. In section 2, write the last heading you reached in each file.
-   - Remaining sections, or fixing a check: work from the saved plan. Open an input only to check a specific point.
+3. Read each input once.
+   - P1: read only the input you were given, about 300 lines at a time. Save its requirements to section 3 after each chunk, before reading the next. In section 2, write the last heading you reached. If some are already saved, carry on after that heading.
+   - Later parts, or fixing a check: work from the saved plan. Open an input only to check a specific point.
 
 ## Writing the plan
 
-Do only the sections you were asked for, in this order.
+Do only the part you were given (see CLAUDE.md). The order is:
 
 1. **Collect requirements (section 3).** List every FR and NFR in the inputs. Keep the source's own ID if it has one; otherwise give it FR-001 or NFR-001. Name the file and section. Don't merge or skip any.
 2. **While reading**, also save any contradiction (section 7), dependency (section 5) or risk (section 6) that the inputs show.
@@ -38,7 +38,7 @@ Do only the sections you were asked for, in this order.
 9. **Finish the gaps (section 7).** Name the stories each one blocks.
 10. **Write the summary (section 1) last.** It must not say anything the other sections don't.
 
-Save to `program-plan.md` in the project folder with `Status: DRAFT`.
+Save to `program-plan.md` in the project folder with `Status: DRAFT`. Save small and often: after each chunk, and after each epic. Never hold a whole part in memory to save at the end.
 
 ## Fixing a failed check
 
